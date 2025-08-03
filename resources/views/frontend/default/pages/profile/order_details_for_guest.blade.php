@@ -7,7 +7,7 @@
     {{__('common.orders')}}
 @endsection
 @section('styles')
-<link rel="stylesheet" href="{{asset(asset_path('frontend/default/css/page_css/order_details_for_guest.css'))}}" />
+<link rel="stylesheet" href="{{asset_path('frontend/default/css/page_css/order_details_for_guest.css')}}" />
 
 @endsection
 @section('content')
@@ -247,7 +247,7 @@
                                         @if ($package_product->type == "gift_card")
                                             <div class="single_order_item">
                                                 <div class="order_item_name">
-                                                    <img src="{{asset(asset_path(@$package_product->giftCard->thumbnail_image))}}" alt="#">
+                                                    <img src="{{asset_path(@$package_product->giftCard->thumbnail_image)}}" alt="#">
                                                     <p>
                                                         {{ \Illuminate\Support\Str::limit(@$package_product->giftCard->name, 14, $end='...') }} [ Check Shipping email for secret key]
                                                     </p>
@@ -258,7 +258,7 @@
                                             <div class="single_order_item">
                                                 <div class="order_item_name">
                                                     @if (@$package_product->seller_product_sku->sku->product->product_type == 1)
-                                                        <img src="{{asset(asset_path(@$package_product->seller_product_sku->product->thum_img??@$package_product->seller_product_sku->sku->product->thumbnail_image_source))}}" alt="#">
+                                                        <img src="{{asset_path(@$package_product->seller_product_sku->product->thum_img??@$package_product->seller_product_sku->sku->product->thumbnail_image_source)}}" alt="#">
                                                     @else
 
                                                         <img src="{{asset(asset_path((@$package_product->seller_product_sku->sku->variant_image?@$package_product->seller_product_sku->sku->variant_image:@$package_product->seller_product_sku->product->thum_img)??@$package_product->seller_product_sku->product->product->thumbnail_image_source))}}" alt="#">

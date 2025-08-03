@@ -1,6 +1,6 @@
 @extends('backEnd.master')
 @section('styles')
-<link rel="stylesheet" href="{{asset(asset_path('backend/css/backend_page_css/staff_view.css'))}}" />
+<link rel="stylesheet" href="{{asset_path('backend/css/backend_page_css/staff_view.css')}}" />
 
 
 @endsection
@@ -28,7 +28,7 @@
 
                <div class="avatar_div">
                   <img class="student-meta-img img-100"
-                     src="{{ asset( (@$staffDetails->user->avatar !=null)?asset_path(@$staffDetails->user->avatar) : asset_path('backend/img/avatar.png')) }}"
+                     src="{{ (@$staffDetails->user->avatar !=null)?asset_path(@$staffDetails->user->avatar) : asset_path('backend/img/avatar.png') }}"
                      alt="">
                </div>
                <div class="white-box">
@@ -293,7 +293,7 @@
                                  @isset($staffDocuments)
                                  @foreach ($staffDocuments as $key => $staffDocument)
                                  <tr>
-                                    <td> <a href="{{asset(asset_path($staffDocument->documents))}}" download
+                                    <td> <a href="{{asset_path($staffDocument->documents)}}" download
                                           target="_blank">{{ $staffDocument->name }}</a></td>
                                     <td>
                                        <div class="dropdown CRM_dropdown">
@@ -304,7 +304,7 @@
                                           </button>
                                           <div class="dropdown-menu dropdown-menu-right"
                                              aria-labelledby="dropdownMenu2">
-                                             <a href="{{asset(asset_path($staffDocument->documents))}}"
+                                             <a href="{{asset_path($staffDocument->documents)}}"
                                                 class="dropdown-item" download>{{__('common.download')}}</a>
                                              <a data-value="{{route('staff_document.destroy', $staffDocument->id)}}"
                                                 class="dropdown-item delete_document">{{__('common.delete')}}</a>

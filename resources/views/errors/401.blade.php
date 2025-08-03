@@ -3,18 +3,18 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <link rel="icon" href="{{asset(asset_path(app('general_setting')->favicon))}}" type="image/png" />
+    <link rel="icon" href="{{asset_path(app('general_setting')->favicon)}}" type="image/png" />
     <!-- Bootstrap CSS -->
     @if(isRtl())
-        <link rel="stylesheet" href="{{ asset(asset_path('backend/css/rtl/bootstrap.rtl.min.css')) }}" />
+        <link rel="stylesheet" href="{{ asset_path('backend/css/rtl/bootstrap.rtl.min.css') }}" />
     @else
-        <link rel="stylesheet" href="{{ asset(asset_path('backend/vendors/css/bootstrap.min.css')) }}" />
+        <link rel="stylesheet" href="{{ asset_path('backend/vendors/css/bootstrap.min.css') }}" />
     @endif
 
     <title>{{ __('defaultTheme.401_unauthorized') }}</title>
     <style>
     	body{
-    		background-image: url({{url(asset_path('backend/img/login-bg.jpg'))}});
+    		background-image: url({{asset_path('backend/img/login-bg.jpg')}});
     		background-repeat: no-repeat;
     		background-size: cover;
     	}
@@ -469,7 +469,7 @@
             <div class="w-full md:w-1/2   flex items-center justify-center">
                 <div class="max-w-sm m-8">
                     <div class="text-black text-5xl md:text-15xl font-black">
-                    	<img src="{{url(asset_path('svg/403.svg'))}}" alt="" class="img img-fluid">  </div>
+                    	<img src="{{asset_path('svg/403.svg')}}" alt="" class="img img-fluid">  </div>
 
                     <div class="w-16 h-1 bg-purple-light my-3 md:my-6"></div>
 
@@ -496,12 +496,12 @@
         </div>
 
 
-        <script src="{{ asset(asset_path('backend/vendors/js/jquery-3.5.1.min.js')) }}"></script>
-        <script src="{{ asset(asset_path('backend/vendors/js/popper.js')) }}"></script>
+        <script src="{{ asset_path('backend/vendors/js/jquery-3.5.1.min.js') }}"></script>
+        <script src="{{ asset_path('backend/vendors/js/popper.js') }}"></script>
         @if(isRtl())
-            <script src="{{asset(asset_path('backend/js/bootstrap.rtl.min.js')) }}"></script>
+            <script src="{{asset_path('backend/js/bootstrap.rtl.min.js') }}"></script>
         @else
-            <script src="{{asset(asset_path('backend/js/bootstrap.min.js')) }}"></script>
+            <script src="{{asset_path('backend/js/bootstrap.min.js') }}"></script>
         @endif
   </body>
 </html>

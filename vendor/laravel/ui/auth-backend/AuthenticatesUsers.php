@@ -84,7 +84,7 @@ trait AuthenticatesUsers
     protected function attemptLogin(Request $request)
     {
         return $this->guard()->attempt(
-            $this->credentials($request), $request->filled('remember')
+            $this->credentials($request), $request->boolean('remember')
         );
     }
 
@@ -96,7 +96,6 @@ trait AuthenticatesUsers
      */
     protected function credentials(Request $request)
     {
-        // dd($request);
         return $request->only($this->username(), 'password');
     }
 
@@ -108,7 +107,6 @@ trait AuthenticatesUsers
      */
     protected function sendLoginResponse(Request $request)
     {
-       
         $request->session()->regenerate();
 
         $this->clearLoginAttempts($request);

@@ -56,13 +56,9 @@ class UtilitiesRepository
             array_map('unlink', array_filter((array)glob(storage_path('logs/*.log'))));
             array_map('unlink', array_filter((array)glob(storage_path('debugbar/*.json'))));
         } elseif ($utilities == "change_debug") {
-            envu([
-                'APP_DEBUG' => env('APP_DEBUG') ? "false" : "true"
-            ]);
+            setEnv('APP_DEBUG', env('APP_DEBUG') ? "false" : "true");
         } elseif ($utilities == "force_https") {
-            envu([
-                'FORCE_HTTPS' => env('FORCE_HTTPS') ? "false" : "true"
-            ]);
+            setEnv('FORCE_HTTPS', env('FORCE_HTTPS') ? "false" : "true");
         } elseif ($utilities == "xml_sitemap") {
         } else {
             return 'not_done';

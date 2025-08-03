@@ -1,8 +1,8 @@
 @extends('backEnd.master')
 @section('styles')
-<link rel="stylesheet" href="{{asset(asset_path('backend/css/backend_page_css/wishlist.css'))}}" />
+<link rel="stylesheet" href="{{asset_path('backend/css/backend_page_css/wishlist.css')}}" />
 
-<link rel="stylesheet" href="{{asset(asset_path('backend/css/cart_modal.css'))}}" />
+<link rel="stylesheet" href="{{asset_path('backend/css/cart_modal.css')}}" />
 @endsection
 
 

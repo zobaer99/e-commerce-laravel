@@ -105,7 +105,7 @@
                     var imag= data.file_name;
                     if(data.storage == 'local'){
                         $('#show_path').text('{{url('')}}'+'/public/'+data.file_name);
-                        var image_path = "{{asset(asset_path(''))}}" + "/"+imag;
+                        var image_path = "{{asset_path('')}}" + "/"+imag;
                         console.log(image_path);
                         document.getElementById('view_image').src=image_path;
                     }else{

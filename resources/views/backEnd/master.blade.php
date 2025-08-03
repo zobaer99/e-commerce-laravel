@@ -19,7 +19,7 @@ if(Auth::user()->role->type == "superadmin"){
 }
 
 if($adminColor->background_type == "image"){
-    $background = "url(".asset(asset_path($adminColor->background_image)).") no-repeat center";
+    $background = "url(".asset_path($adminColor->background_image).") no-repeat center";
 }else{
     $background = $adminColor->background_color;
 }

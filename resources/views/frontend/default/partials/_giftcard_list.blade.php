@@ -53,7 +53,7 @@
             <div class="single_product_list product_tricker">
                 <div class="product_img">
                     <a href="{{route('frontend.gift-card.show',$card->sku)}}" class="product_img_iner">
-                        <img src="{{asset(asset_path($card->thumbnail_image))}}" alt="#" class="img-fluid">
+                        <img src="{{asset_path($card->thumbnail_image)}}" alt="#" class="img-fluid">
                     </a>
                     <div class="socal_icon">
                         <a href="" class="add_to_wishlist {{$card->IsWishlist == 1?'is_wishlist':''}}" id="wishlistbtn_{{$card->id}}" data-product_id="{{$card->id}}" data-seller_id="{{ App\Models\User::where('role_id', 1)->first()->id }}"> <i class="ti-heart"></i> </a>

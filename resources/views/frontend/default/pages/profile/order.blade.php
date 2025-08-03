@@ -1,5 +1,5 @@
 @extends('frontend.default.layouts.app')
-<link rel="stylesheet" href="{{asset(asset_path('frontend/default/css/page_css/order.css'))}}" />
+<link rel="stylesheet" href="{{asset_path('frontend/default/css/page_css/order.css')}}" />
 
 @section('breadcrumb')
     {{ __('common.orders') }}
@@ -403,7 +403,7 @@
                                     <div class="single_order_item">
                                         <div class="order_item_name">
                                             <div class="item_img_div">
-                                                <img src="{{asset(asset_path(@$package_product->giftCard->thumbnail_image))}}" alt="#">
+                                                <img src="{{asset_path(@$package_product->giftCard->thumbnail_image)}}" alt="#">
                                             </div>
                                             <p>{{ @$package_product->giftCard->name }}</p>
                                         </div>
@@ -445,7 +445,7 @@
                                                             <div class="order_item_name">
                                                                 <div class="item_img_div">
                                                                     @if (@$package_product->seller_product_sku->sku->product->product_type == 1)
-                                                                    <img src="{{asset(asset_path(@$package_product->seller_product_sku->product->thum_img??@$package_product->seller_product_sku->sku->product->thumbnail_image_source))}}" alt="#">
+                                                                    <img src="{{asset_path(@$package_product->seller_product_sku->product->thum_img??@$package_product->seller_product_sku->sku->product->thumbnail_image_source)}}" alt="#">
                                                                     @else
 
                                                                         <img src="{{asset(asset_path((@$package_product->seller_product_sku->sku->variant_image?@$package_product->seller_product_sku->sku->variant_image:@$package_product->seller_product_sku->product->thum_img)??@$package_product->seller_product_sku->product->product->thumbnail_image_source))}}" alt="#">

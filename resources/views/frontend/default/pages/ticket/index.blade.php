@@ -7,7 +7,7 @@
 {{ __('ticket.ticket') }}
 @endsection
 @section('styles')
-<link rel="stylesheet" href="{{asset(asset_path('frontend/default/css/page_css/ticket/index.css'))}}" />
+<link rel="stylesheet" href="{{asset_path('frontend/default/css/page_css/ticket/index.css')}}" />
 
 @endsection
 @section('content')

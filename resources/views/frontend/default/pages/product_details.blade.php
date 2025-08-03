@@ -1,7 +1,7 @@
 @extends('frontend.template.layouts.app')
 
 @section('styles')
-    <link rel="stylesheet" href="{{asset(asset_path('frontend/default/css/page_css/product_details.css'))}}" />
+    <link rel="stylesheet" href="{{asset_path('frontend/default/css/page_css/product_details.css')}}" />
 
     @if(isRtl())
         <style>
@@ -752,7 +752,7 @@
                                                         @if($cross_seller_product->thum_img)
                                                             {{showImage(@$cross_seller_product->thum_img)}}
                                                         @else
-                                                            {{asset(asset_path(@$cross_seller_product->product->thumbnail_image_source))}}
+                                                            {{asset_path(@$cross_seller_product->product->thumbnail_image_source)}}
                                                         @endif
                                                     " alt="#" class="img-fluid var_img_show" />
                                                     <a href="{{singleProductURL($cross_seller_product->seller->slug, $cross_seller_product->slug)}}" target="_blank"><i class="ti-bag"></i></a>
@@ -914,7 +914,7 @@
 @endsection
 
 @push('scripts')
-    <script src="{{ asset(asset_path('frontend/default/js/zoom.js')) }}"></script>
+    <script src="{{ asset_path('frontend/default/js/zoom.js') }}"></script>
     <script>
 
         (function($){

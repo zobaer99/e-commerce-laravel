@@ -1,7 +1,7 @@
 @extends('frontend.default.layouts.app')
 @section('styles')
 
-<link rel="stylesheet" href="{{asset(asset_path('frontend/default/css/page_css/digital_purchased_product.css'))}}" />
+<link rel="stylesheet" href="{{asset_path('frontend/default/css/page_css/digital_purchased_product.css')}}" />
    
 @endsection
 @section('breadcrumb')

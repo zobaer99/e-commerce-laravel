@@ -58,7 +58,7 @@ if($total_number_of_items > 0){
         <div class="single_product_list product_tricker">
           <div class="product_img">
             <a href="{{singleProductURL(@$product->seller->slug, $product->slug)}}" class="product_img_iner">
-              <img @if ($product->thum_img != null) src="{{asset(asset_path($product->thum_img))}}" @else src="{{asset(asset_path(@$product->product->thumbnail_image_source))}}" @endif alt="{{@$product->product->product_name}}" class="img-fluid" />
+              <img @if ($product->thum_img != null) src="{{asset_path($product->thum_img)}}" @else src="{{asset_path(@$product->product->thumbnail_image_source)}}" @endif alt="{{@$product->product->product_name}}" class="img-fluid" />
             </a>
             <div class="socal_icon">
               <a href="" class="add_to_wishlist {{@$product->is_wishlist() == 1?'is_wishlist':''}}" id="wishlistbtn_{{$product->id}}" data-product_id="{{$product->id}}" data-seller_id="{{$product->user_id}}"> <i class="ti-heart"></i> </a>

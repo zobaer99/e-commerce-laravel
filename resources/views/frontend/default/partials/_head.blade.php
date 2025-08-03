@@ -5,14 +5,14 @@
       name="viewport"
       content="width=device-width, initial-scale=1, shrink-to-fit=no"
     />
-    
+
     <title>@if(trim($__env->yieldContent('title'))) @yield('title') | {{app('general_setting')->meta_site_title}} @else {{app('general_setting')->meta_site_title}} @endif</title>
     <meta name="_token" content="@php echo csrf_token(); @endphp" />
     @section('share_meta')
         @show
     @laravelPWA
 
-    <link rel="icon" href="{{asset(asset_path(app('general_setting')->favicon))}}" type="image/png">
+    <link rel="icon" href="{{asset_path(app('general_setting')->favicon)}}" type="image/png">
 
     @php
         $themeColor = Modules\Appearance\Entities\ThemeColor::where('status',1)->first();
@@ -37,7 +37,7 @@
             width: 100%;
             font-weight: 300;
         }
-        
+
         .demo_addons {
             float: right;
             background: var(--base_color);
@@ -53,7 +53,7 @@
     </style>
 
     @if(isRtl())
-        <link rel="stylesheet" href="{{asset(asset_path('frontend/default/compile_css/rtl_app.css'))}}" />
+        <link rel="stylesheet" href="{{asset_path('frontend/default/compile_css/rtl_app.css')}}" />
         <style>
             .demo_addons {
                 float: left!important;
@@ -69,7 +69,7 @@
             }
         </style>
     @else
-        <link rel="stylesheet"  href="{{asset(asset_path('frontend/default/compile_css/app.css'))}}" />
+        <link rel="stylesheet"  href="{{asset_path('frontend/default/compile_css/app.css')}}" />
     @endif
 
 
@@ -89,7 +89,7 @@
 
         .newsletter_form_wrapper .newsletter_form_inner .newsletter_form_thumb {
             height: 100%;
-            background-image: url({{ asset(asset_path($popupContent->image)) }});
+            background-image: url({{ asset_path($popupContent->image) }});
             background-size: cover;
             background-position: center center;
             background-repeat: no-repeat;
@@ -167,7 +167,7 @@
             .newsletter_form_wrapper .newsletter_form_inner .newsletter_form {
                 padding: 35px 10px;
                 margin-top: 30px;
-            } 
+            }
         }
 
 

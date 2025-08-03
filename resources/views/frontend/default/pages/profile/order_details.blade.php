@@ -7,7 +7,7 @@
     {{__('common.orders')}}
 @endsection
 @section('styles')
-<link rel="stylesheet" href="{{asset(asset_path('frontend/default/css/page_css/order_details.css'))}}" />
+<link rel="stylesheet" href="{{asset_path('frontend/default/css/page_css/order_details.css')}}" />
     <style>
         .text_20{
             font-size:20px!important;

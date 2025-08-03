@@ -1,4 +1,4 @@
-<script src="{{ asset(asset_path('frontend/default/compile_js/app.js')) }}"></script>
+<script src="{{ asset_path('frontend/default/compile_js/app.js') }}"></script>
 
 <script>
 

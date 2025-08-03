@@ -55,8 +55,8 @@ trait ImageStore
 
             }else{
 
-                if(!File::isDirectory(asset_path('uploads/images/').$current_date)){
-                    File::makeDirectory(asset_path('uploads/images/').$current_date, 0777, true, true);
+                if(!File::isDirectory(public_path('uploads/images/').$current_date)){
+                    File::makeDirectory(public_path('uploads/images/').$current_date, 0777, true, true);
                 }
 
                 $image_extention = str_replace('image/','',Image::make($image)->mime());
@@ -94,7 +94,7 @@ trait ImageStore
                 }
 
                 $img_name_for_db = 'uploads/images/'.$current_date.'/'.uniqid().'.'.'jpg';
-                $img_name_for_file = asset_path($img_name_for_db);
+                $img_name_for_file = public_path($img_name_for_db);
 
                 $img->save($img_name_for_file);
                 return $img_name_for_db;
@@ -147,7 +147,7 @@ trait ImageStore
             }
 
             $img_name = 'flags'.'/flag-of-'.$flag_name.'-'.rand(11111,99999).'.'.$image_extention;
-            $img_save = asset_path($img_name);
+            $img_save = public_path($img_name);
             $img->save($img_save);
             return $img_name;
         }else{
@@ -196,7 +196,7 @@ trait ImageStore
             }
 
             $img_name = 'uploads/settings'.'/'.uniqid().'.'.$image_extention;
-            $img_save = asset_path($img_name);
+            $img_save = public_path($img_name);
             $img->save($img_save);
             return $img_name;
         }else{
@@ -213,8 +213,8 @@ trait ImageStore
                 if(strpos($url, 'amazonaws.com') != false){
                    return Storage::disk('s3')->delete($url);
                 }else{
-                    if (File::exists(asset_path($url))) {
-                        File::delete(asset_path($url));
+                    if (File::exists(public_path($url))) {
+                        File::delete(public_path($url));
                         return true;
                     }else{
                         return false;
@@ -236,9 +236,9 @@ trait ImageStore
         if(isset($image)){
             $current_date  = Carbon::now()->format('d-m-Y');
 
-            if(!File::isDirectory(asset_path('uploads/avatar/').$current_date)){
+            if(!File::isDirectory(public_path('uploads/avatar/').$current_date)){
 
-                File::makeDirectory(asset_path('uploads/avatar/').$current_date, 0777, true, true);
+                File::makeDirectory(public_path('uploads/avatar/').$current_date, 0777, true, true);
 
             }
 
@@ -278,7 +278,7 @@ trait ImageStore
             }
 
             $img_name = 'uploads/avatar/'.$current_date.'/'.uniqid().'.'.$image_extention;
-            $img_save = asset_path($img_name);
+            $img_save = public_path($img_name);
             $img->save($img_save);
             return $img_name;
         }else{
@@ -290,9 +290,9 @@ trait ImageStore
         if(isset($image)){
             $current_date  = Carbon::now()->format('d-m-Y');
 
-            if(!File::isDirectory(asset_path('payment_gateway'))){
+            if(!File::isDirectory(public_path('payment_gateway'))){
 
-                File::makeDirectory(asset_path('payment_gateway'), 0777, true, true);
+                File::makeDirectory(public_path('payment_gateway'), 0777, true, true);
 
             }
 
@@ -332,7 +332,7 @@ trait ImageStore
             }
 
             $img_name = 'payment_gateway/'.uniqid().'.'.$image_extention;
-            $img_save = asset_path($img_name);
+            $img_save = public_path($img_name);
             $img->save($img_save);
             return $img_name;
         }else{
@@ -345,9 +345,9 @@ trait ImageStore
         if(isset($image)){
             $current_date  = Carbon::now()->format('d-m-Y');
 
-            if(!File::isDirectory(asset_path('carrier'))){
+            if(!File::isDirectory(public_path('carrier'))){
 
-                File::makeDirectory(asset_path('carrier'), 0777, true, true);
+                File::makeDirectory(public_path('carrier'), 0777, true, true);
 
             }
 
@@ -387,7 +387,7 @@ trait ImageStore
             }
 
             $img_name = 'carrier/'.uniqid().'.'.$image_extention;
-            $img_save = asset_path($img_name);
+            $img_save = public_path($img_name);
             $img->save($img_save);
             return $img_name;
         }else{
@@ -397,66 +397,66 @@ trait ImageStore
 
     public function savePWAIcon($image){
         if(isset($image)){
-            if(!File::isDirectory(asset_path('images/icons'))){
-                File::makeDirectory(asset_path('images/icons'), 0777, true, true);
+            if(!File::isDirectory(public_path('images/icons'))){
+                File::makeDirectory(public_path('images/icons'), 0777, true, true);
             }
 
-            if (File::exists(asset_path('images/icons/icon-72x72.png'))) {
-                File::delete(asset_path('images/icons/icon-72x72.png'));
+            if (File::exists(public_path('images/icons/icon-72x72.png'))) {
+                File::delete(public_path('images/icons/icon-72x72.png'));
             }
-            if (File::exists(asset_path('images/icons/icon-96x96.png'))) {
-                File::delete(asset_path('images/icons/icon-96x96.png'));
+            if (File::exists(public_path('images/icons/icon-96x96.png'))) {
+                File::delete(public_path('images/icons/icon-96x96.png'));
             }
-            if (File::exists(asset_path('images/icons/icon-128x128.png'))) {
-                File::delete(asset_path('images/icons/icon-128x128.png'));
+            if (File::exists(public_path('images/icons/icon-128x128.png'))) {
+                File::delete(public_path('images/icons/icon-128x128.png'));
             }
-            if (File::exists(asset_path('images/icons/icon-144x144.png'))) {
-                File::delete(asset_path('images/icons/icon-144x144.png'));
+            if (File::exists(public_path('images/icons/icon-144x144.png'))) {
+                File::delete(public_path('images/icons/icon-144x144.png'));
             }
-            if (File::exists(asset_path('images/icons/icon-152x152.png'))) {
-                File::delete(asset_path('images/icons/icon-152x152.png'));
+            if (File::exists(public_path('images/icons/icon-152x152.png'))) {
+                File::delete(public_path('images/icons/icon-152x152.png'));
             }
-            if (File::exists(asset_path('images/icons/icon-192x192.png'))) {
-                File::delete(asset_path('images/icons/icon-192x192.png'));
+            if (File::exists(public_path('images/icons/icon-192x192.png'))) {
+                File::delete(public_path('images/icons/icon-192x192.png'));
             }
-            if (File::exists(asset_path('images/icons/icon-384x384.png'))) {
-                File::delete(asset_path('images/icons/icon-384x384.png'));
+            if (File::exists(public_path('images/icons/icon-384x384.png'))) {
+                File::delete(public_path('images/icons/icon-384x384.png'));
             }
-            if (File::exists(asset_path('images/icons/icon-512x512.png'))) {
-                File::delete(asset_path('images/icons/icon-512x512.png'));
+            if (File::exists(public_path('images/icons/icon-512x512.png'))) {
+                File::delete(public_path('images/icons/icon-512x512.png'));
             }
 
             $img = Image::make($image);
             $img->resize(72,72);
-            $img_save_72 = asset_path('images/icons/icon-72x72.png');
+            $img_save_72 = public_path('images/icons/icon-72x72.png');
             $img->save($img_save_72);
 
             $img->resize(96,96);
-            $img_save_96 = asset_path('images/icons/icon-96x96.png');
+            $img_save_96 = public_path('images/icons/icon-96x96.png');
             $img->save($img_save_96);
 
             $img->resize(128,128);
-            $img_save_128 = asset_path('images/icons/icon-128x128.png');
+            $img_save_128 = public_path('images/icons/icon-128x128.png');
             $img->save($img_save_128);
 
             $img->resize(144,144);
-            $img_save_144 = asset_path('images/icons/icon-144x144.png');
+            $img_save_144 = public_path('images/icons/icon-144x144.png');
             $img->save($img_save_144);
 
             $img->resize(152,152);
-            $img_save_152 = asset_path('images/icons/icon-152x152.png');
+            $img_save_152 = public_path('images/icons/icon-152x152.png');
             $img->save($img_save_152);
 
             $img->resize(192,192);
-            $img_save_192 = asset_path('images/icons/icon-192x192.png');
+            $img_save_192 = public_path('images/icons/icon-192x192.png');
             $img->save($img_save_192);
 
             $img->resize(384,384);
-            $img_save_384 = asset_path('images/icons/icon-384x384.png');
+            $img_save_384 = public_path('images/icons/icon-384x384.png');
             $img->save($img_save_384);
 
             $img->resize(512,512);
-            $img_save_512 = asset_path('images/icons/icon-512x512.png');
+            $img_save_512 = public_path('images/icons/icon-512x512.png');
             $img->save($img_save_512);
 
             return true;
@@ -466,8 +466,8 @@ trait ImageStore
 
     public function savePWASplash($image){
         if(isset($image)){
-            if(!File::isDirectory(asset_path('images/icons'))){
-                File::makeDirectory(asset_path('images/icons'), 0777, true, true);
+            if(!File::isDirectory(public_path('images/icons'))){
+                File::makeDirectory(public_path('images/icons'), 0777, true, true);
             }
 
             $site_log_sizes = [
@@ -487,7 +487,7 @@ trait ImageStore
                 foreach ($site_log_sizes as $size) {
                     $rowImage = Image::canvas($size[0], $size[1], '#fff');
                     $rowImage->insert($image, 'center');
-                    $rowImage->save(asset_path("images/icons/splash-{$size[0]}x{$size[1]}.png"));
+                    $rowImage->save(public_path("images/icons/splash-{$size[0]}x{$size[1]}.png"));
                 }
             }
 
@@ -545,8 +545,8 @@ trait ImageStore
 
             }else{
 
-                if(!File::isDirectory(asset_path('uploads/all/'))){
-                    File::makeDirectory(asset_path('uploads/all/'), 0777, true, true);
+                if(!File::isDirectory(public_path('uploads/all/'))){
+                    File::makeDirectory(public_path('uploads/all/'), 0777, true, true);
                 }
 
                 $img = Image::make($image);
@@ -581,7 +581,7 @@ trait ImageStore
                 }
 
                 $img_name_for_db = 'uploads/all/'.uniqid().'.'.$image_extention;
-                $img_name_for_file = asset_path($img_name_for_db);
+                $img_name_for_file = public_path($img_name_for_db);
                 $img->save($img_name_for_file);
 
                 $data['file_name'] = $img_name_for_db;
@@ -605,8 +605,8 @@ trait ImageStore
         $img_size = getimagesize($image);
         $img_in_kb = round(filesize($image)/1024);
         
-        if(!File::isDirectory(asset_path('uploads/all/'))){
-            File::makeDirectory(asset_path('uploads/all/'), 0777, true, true);
+        if(!File::isDirectory(public_path('uploads/all/'))){
+            File::makeDirectory(public_path('uploads/all/'), 0777, true, true);
         }
 
         $img = Image::make($image);
@@ -641,7 +641,7 @@ trait ImageStore
         }
 
         $img_name_for_db = 'uploads/all/'.uniqid().'.'.$image_extention;
-        $img_name_for_file = asset_path($img_name_for_db);
+        $img_name_for_file = public_path($img_name_for_db);
         $img->save($img_name_for_file);
 
         $data['file_name'] = $img_name_for_db;

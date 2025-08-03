@@ -69,9 +69,9 @@ foreach ($cartData as $key => $items) {
                             <label class="form-check-label" for="exampleCheckbox1"></label>
                         </td>
                         <td class="image product-thumbnail pt-40"><img src=" @if(@$cart->product->product->product->product_type == 1)
-                            {{asset(asset_path(@$cart->product->product->product->thumbnail_image_source))}}
+                            {{asset_path(@$cart->product->product->product->thumbnail_image_source)}}
                             @else
-                            {{asset(asset_path(@$cart->product->sku->variant_image?@$cart->product->sku->variant_image:@$cart->product->product->product->thumbnail_image_source))}}
+                            {{asset_path(@$cart->product->sku->variant_image?@$cart->product->sku->variant_image:@$cart->product->product->product->thumbnail_image_source)}}
                             @endif" alt="#"></td>
                         <td class="product-des product-name">
                             <h6 class="mb-5">

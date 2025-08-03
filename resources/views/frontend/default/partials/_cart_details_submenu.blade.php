@@ -34,9 +34,9 @@
         <li>
             <div class="shopping-cart-img">
                 <a href="shop-product-right.html"><img alt="Nest" src=" @if(@$cart->product->product->product->product_type == 1)
-                    {{asset(asset_path(@$cart->product->product->product->thumbnail_image_source))}}
+                    {{asset_path(@$cart->product->product->product->thumbnail_image_source)}}
                 @else
-                    {{asset(asset_path(@$cart->product->sku->variant_image?@$cart->product->sku->variant_image:@$cart->product->product->product->thumbnail_image_source))}}
+                    {{asset_path(@$cart->product->sku->variant_image?@$cart->product->sku->variant_image:@$cart->product->product->product->thumbnail_image_source)}}
                 @endif" /></a>
             </div>
             @if($cart->product->product->product->product_type == 2)
@@ -103,7 +103,7 @@
   {{-- <ul>
                                         <li>
                                             <div class="shopping-cart-img">
-                                                <a href="shop-product-right.html"><img alt="Nest" src="{{asset(asset_path(@$cart->giftCard->thumbnail_image))}}" /></a>
+                                                <a href="shop-product-right.html"><img alt="Nest" src="{{asset_path(@$cart->giftCard->thumbnail_image)}}" /></a>
                                             </div>
                                             <div class="shopping-cart-title">
                                                 <h4><a href="shop-product-right.html">Daisy Casual Bag</a></h4>

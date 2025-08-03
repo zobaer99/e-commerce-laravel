@@ -6,7 +6,7 @@
           <div class="single_product_list product_tricker">
             <div class="product_img">
               <a target="_blank" href="{{singleProductURL(@$product->seller->slug, $product->slug)}}" class="product_img_iner">
-                <img src="{{asset(asset_path(@$product->product->thumbnail_image_source))}}" alt="#" class="img-fluid">
+                <img src="{{asset_path(@$product->product->thumbnail_image_source)}}" alt="#" class="img-fluid">
               </a>
               <div class="socal_icon">
                 <a href="" class="add_to_wishlist {{$product->is_wishlist() == 1?'is_wishlist':''}}" id="category_all_product_wishlistbtn_{{$product->id}}" data-product_id="{{$product->id}}" data-seller_id="{{$product->user_id}}"> <i class="ti-heart"></i> </a>

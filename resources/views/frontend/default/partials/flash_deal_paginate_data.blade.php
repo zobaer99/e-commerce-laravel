@@ -19,7 +19,7 @@
         <div class="single_product_list product_tricker">
           <div class="product_img">
             <a href="{{singleProductURL(@$product->product->seller->slug, @$product->product->slug)}}" class="product_img_iner">
-              <img src="{{asset(asset_path(@$product->product->product->thumbnail_image_source))}}" alt="#" class="img-fluid">
+              <img src="{{asset_path(@$product->product->product->thumbnail_image_source)}}" alt="#" class="img-fluid">
             </a>
             <div class="socal_icon">
               <a href="" class="add_to_wishlist {{$product->product->is_wishlist() == 1?'is_wishlist':''}}" id="wishlistbtn_{{$product->id}}" data-product_id="{{$product->product->id}}" data-seller_id="{{$product->product->user_id}}"> <i class="ti-heart"></i> </a>

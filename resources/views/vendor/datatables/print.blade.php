@@ -6,8 +6,8 @@
         <meta name=description content="">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <!-- Bootstrap CSS -->
-        <link href="{{asset(asset_path('vendor/datatables/bt_for_datatables_print.css'))}}" rel="stylesheet">
-        <link rel="stylesheet" href="{{ asset(asset_path('backend/vendors/css/fnt.min.css')) }}" />
+        <link href="{{asset_path('vendor/datatables/bt_for_datatables_print.css')}}" rel="stylesheet">
+        <link rel="stylesheet" href="{{ asset_path('backend/vendors/css/fnt.min.css') }}" />
         <style>
             body {margin: 20px}
         </style>

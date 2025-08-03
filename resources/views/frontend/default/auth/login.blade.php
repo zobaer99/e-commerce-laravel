@@ -15,7 +15,7 @@
 @section('content')
 {{-- <section class="login_area register_part"> --}}
     {{-- <div class="container">
-       
+
         <div class="row justify-content-center align-items-center">
 
             <div class="col-lg-6 col-xl-4">
@@ -29,13 +29,13 @@
                 <br>
                 <div class="register_form_iner">
                     <div class="login_logo text-center mb-3">
-                        <a href="{{url('/')}}"><img src="{{asset(asset_path(app('general_setting')->logo))}}" alt=""></a>
+                        <a href="{{url('/')}}"><img src="{{asset_path(app('general_setting')->logo)}}" alt=""></a>
                     </div>
                     <h2>{{ __('defaultTheme.welcome_back') }}, <br>{{ __('defaultTheme.please_login_to_your_account') }}</h2>
                     <form method="POST" class="register_form" name="login" action="{{ route('login') }}" id="login_form">
                         @csrf
 
-                        
+
                         @if(config('app.sync'))
                             <input type="hidden" id="auto_login" name="auto_login" value="true">
                         @endif
@@ -134,8 +134,8 @@
                                             </div>
                                             <a href="{{url('/password/reset')}}" class="text-muted">{{ __('defaultTheme.forgot_password') }}</a>
                                         </div>
-                                       
-                                      
+
+
                                         <div class="form-group">
                                             <button type="submit"  id="submit_btn" disabled>{{ __('defaultTheme.login') }}</button>
                                         </div>
@@ -147,7 +147,7 @@
                 </div>
             </div>
         </div>
-    </div> 
+    </div>
 {{-- </section> --}}
 @endsection
 
@@ -182,7 +182,7 @@
                         event.preventDefault();
                     }
                 });
-                
+
                 @if(config('app.sync'))
                     $(document).on('click', '#customer', function(event){
                         let email = $(this).data('email');
@@ -199,7 +199,7 @@
                     $(document).on('change', '#password', function(){
                         let value = $(this).val();
                         if($('#auto_login').length){
-                            $('#auto_login').val(value == '12345678');  
+                            $('#auto_login').val(value == '12345678');
                         }
                     });
                 @endif

@@ -8,7 +8,7 @@
 @endsection
 
 @section('styles')
-<link rel="stylesheet" href="{{asset(asset_path('frontend/default/css/page_css/refund_details.css'))}}" />
+<link rel="stylesheet" href="{{asset_path('frontend/default/css/page_css/refund_details.css')}}" />
 @endsection
 
 @section('content')
@@ -64,9 +64,9 @@
                                      <div class="d-flex justify-content-between mb-2">
                                          <div class="d-flex align-items-center">
                                              @if (@$refund_product->seller_product_sku->sku->product->product_type == 1)
-                                                 <img src="{{asset(asset_path(@$refund_product->seller_product_sku->sku->product->thumbnail_image_source))}}" alt="#" class="refund_img mr-2">
+                                                 <img src="{{asset_path(@$refund_product->seller_product_sku->sku->product->thumbnail_image_source)}}" alt="#" class="refund_img mr-2">
                                              @else
-                                                 <img src="{{asset(asset_path(@$refund_product->seller_product_sku->sku->variant_image))}}" alt="#" class="refund_img mr-2">
+                                                 <img src="{{asset_path(@$refund_product->seller_product_sku->sku->variant_image)}}" alt="#" class="refund_img mr-2">
                                              @endif
                                              <p>{{ @$refund_product->seller_product_sku->product->product_name }}</p>
                                          </div>

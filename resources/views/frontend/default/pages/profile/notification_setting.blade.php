@@ -1,5 +1,5 @@
 @extends('frontend.default.layouts.app')
-<link rel="stylesheet" href="{{asset(asset_path('frontend/default/css/page_css/notification.css'))}}" />
+<link rel="stylesheet" href="{{asset_path('frontend/default/css/page_css/notification.css')}}" />
 
 @section('breadcrumb')
 {{ __('common.notifications') }} {{ __('common.setting') }}

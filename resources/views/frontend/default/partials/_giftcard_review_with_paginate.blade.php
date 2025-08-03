@@ -32,9 +32,9 @@
         <div class="client_review media_style">
             <div class="single_product_img">
                 @if($review->is_anonymous==1 || $review->customer->avatar ==null)
-                <img src="{{asset(asset_path('frontend/default/img/avatar.jpg'))}}" alt="#" />
+                <img src="{{asset_path('frontend/default/img/avatar.jpg')}}" alt="#" />
                 @else
-                <img src="{{asset(asset_path($review->customer->avatar))}}" alt="#" />
+                <img src="{{asset_path($review->customer->avatar)}}" alt="#" />
                 @endif
             </div>
             <div class="single_product_text">
@@ -52,7 +52,7 @@
                 <div class="single_product_img">
 
                     @foreach($review->images as $key => $image)
-                        <img class="review_img" src="{{asset(asset_path($image->image))}}" alt="">
+                        <img class="review_img" src="{{asset_path($image->image)}}" alt="">
                     @endforeach
                 </div>
             </div>
@@ -66,7 +66,7 @@
                     <div class="client_review media_style">
                         <div class="single_product_img">
 
-                            <img class="seller_avatar" src="{{asset(asset_path($review->seller->photo?$review->seller->photo:'frontend/default/img/avatar.jpg'))}}" alt="#" />
+                            <img class="seller_avatar" src="{{asset_path($review->seller->photo?$review->seller->photo:'frontend/default/img/avatar.jpg')}}" alt="#" />
                         </div>
                         <div class="single_product_text seller_text_div">
                             <h3>{{@$review->seller->first_name}}<span>{{date('dS M, Y',strtotime($review->reply->created_at))}}</span></h3>

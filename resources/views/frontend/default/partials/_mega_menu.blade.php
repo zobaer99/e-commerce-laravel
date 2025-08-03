@@ -101,7 +101,7 @@
                                         <div class="media align-items-center">
                                           <div class="media_img">
 
-                                            <img src="{{asset(asset_path(@$item->category->categoryImage->image?@$item->category->categoryImage->image:'frontend/default/img/default_category.png'))}}"class="align-self-center"alt="{{@$item->category->name}}"/>
+                                            <img src="{{asset_path(@$item->category->categoryImage->image?@$item->category->categoryImage->image:'frontend/default/img/default_category.png')}}"class="align-self-center"alt="{{@$item->category->name}}"/>
                                                                                                                                                                                                               
                                           </div>
                                           <div class="media-body">
@@ -127,7 +127,7 @@
                                 @foreach(@$menu->menu->bottomPanelData as $key => $item)
                                   @if($item->brand->status == 1)
                                   <a target="{{$item->is_newtab == 1?'_blank':''}}" href="{{route('frontend.category-product',['slug' => @$item->brand->slug, 'item' =>'brand'])}}" class="single_product_logo">
-                                    <img src="{{ asset(asset_path(@$item->brand->logo ? @$item->brand->logo:'frontend/default/img/brand_image.png')) }}" alt="{{@$item->brand->name}}" />
+                                    <img src="{{ asset_path(@$item->brand->logo ? @$item->brand->logo:'frontend/default/img/brand_image.png') }}" alt="{{@$item->brand->name}}" />
                                   </a>
                                   @if($key >=7)
                                     @break
@@ -222,7 +222,7 @@
                     @endif
 
                   " {{$slider->is_newtab == 1?'target="_blank"':''}} class="slider_img_div">
-                    <img src="{{asset(asset_path($slider->slider_image))}}" alt="{{$slider->name}}">
+                    <img src="{{asset_path($slider->slider_image)}}" alt="{{$slider->name}}">
                   </a>
                 </div>
               </div>
@@ -272,7 +272,7 @@
                 <div class="single_product_item_iner">
                   <div class="header_img_category_div">
                       <img
-                      src="{{asset(asset_path(@$item->category->categoryImage->image?@$item->category->categoryImage->image:'frontend/default/img/default_category.png'))}}"
+                      src="{{asset_path(@$item->category->categoryImage->image?@$item->category->categoryImage->image:'frontend/default/img/default_category.png')}}"
                       alt="{{$item->title}}"
                     />
                   </div>
@@ -323,7 +323,7 @@
               <div class="single_banner_product product_price">
                 <a {{$item->is_newtab == 1?'target="_blank"':''}} href="{{singleProductURL(@$item->product->seller->slug, $item->product->slug)}}" class="product_img">
                   <img
-                    src="{{asset(asset_path(@$item->product->product->thumbnail_image_source))}}"
+                    src="{{asset_path(@$item->product->product->thumbnail_image_source)}}"
                     alt="#"
                     class="img-fluid"
                   />

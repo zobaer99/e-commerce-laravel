@@ -11,7 +11,7 @@
         class="stripe-button"
         data-key="{{ env('STRIPE_KEY') }}"
         data-name="Stripe Payment"
-        data-image="{{asset(asset_path(app('general_setting')->favicon))}}"
+        data-image="{{asset_path(app('general_setting')->favicon)}}"
         data-locale="auto"
         data-currency="usd">
     </script>

@@ -2,7 +2,7 @@
 
 @section('styles')
 
-<link rel="stylesheet" href="{{asset(asset_path('backend/css/backend_page_css/staff_create.css'))}}" />
+<link rel="stylesheet" href="{{asset_path('backend/css/backend_page_css/staff_create.css')}}" />
 @endsection
 
 @section('mainContent')

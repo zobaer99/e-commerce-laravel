@@ -5,7 +5,7 @@
 
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-        <link rel="icon" href="{{asset(asset_path(app('general_setting')->favicon))}}" type="image/png" />
+        <link rel="icon" href="{{asset_path(app('general_setting')->favicon)}}" type="image/png" />
         <!-- Fonts -->
         <link rel="dns-prefetch" href="//fonts.gstatic.com">
         <link href="https://fonts.googleapis.com/css?family=Nunito" rel="stylesheet" type="text/css">
@@ -458,7 +458,7 @@
             background: #ddd;
         }
         .img_403{
-            background-image: url({{url(asset_path('backend/img/login-bg.jpg'))}});
+            background-image: url({{asset_path('backend/img/login-bg.jpg')}});
         }
         </style>
     </head>

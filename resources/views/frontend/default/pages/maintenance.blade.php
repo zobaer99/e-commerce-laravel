@@ -14,7 +14,7 @@ $popupContent = \Modules\FrontendCMS\Entities\SubscribeContent::findOrFail(2);
 <html lang="en" @if(isRtl()) dir="rtl" class="rtl" @else @endif>
 
 @include('frontend.default.partials._head')
-<link rel="stylesheet" href="{{asset(asset_path('frontend/default/css/page_css/maintenance.css'))}}" />
+<link rel="stylesheet" href="{{asset_path('frontend/default/css/page_css/maintenance.css')}}" />
 
 <body>
     <section>

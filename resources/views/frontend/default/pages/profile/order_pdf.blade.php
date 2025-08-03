@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ __('common.documents') }}</title>
-    <link rel="stylesheet" href="{{asset(asset_path('frontend/default/css/page_css/order_pdf.css'))}}" />
+    <link rel="stylesheet" href="{{asset_path('frontend/default/css/page_css/order_pdf.css')}}" />
 
 </head>
 <body>
@@ -490,6 +490,6 @@
         @endforeach
     </div>
 
-    <script src="{{asset(asset_path('backend/js/jquery.min.js'))}}"></script>
+    <script src="{{asset_path('backend/js/jquery.min.js')}}"></script>
 </body>
 </html>

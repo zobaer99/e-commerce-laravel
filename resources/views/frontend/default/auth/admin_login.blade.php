@@ -26,13 +26,13 @@
                 <br>
                 <div class="register_form_iner">
                     <div class="login_logo text-center mb-3">
-                        <a href="{{url('/')}}"><img src="{{asset(asset_path(app('general_setting')->logo))}}" alt=""></a>
+                        <a href="{{url('/')}}"><img src="{{asset_path(app('general_setting')->logo)}}" alt=""></a>
                     </div>
                     <h2>{{ __('defaultTheme.welcome_back') }}, <br>{{ __('defaultTheme.please_login_to_your_account') }}</h2>
                     <form method="POST" class="register_form" name="login" action="{{ route('admin.login_submit') }}" id="login_form">
                         @csrf
 
-                        
+
                         @if(config('app.sync'))
                             <input type="hidden" id="auto_login" name="auto_login" value="true">
                         @endif
@@ -125,7 +125,7 @@
                     $(document).on('change', '#password', function(){
                         let value = $(this).val();
                         if($('#auto_login').length){
-                            $('#auto_login').val(value == '12345678');  
+                            $('#auto_login').val(value == '12345678');
                         }
                     });
                 @endif

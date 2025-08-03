@@ -1,7 +1,7 @@
 @extends('frontend.default.layouts.app')
 
 @section('styles')
-    <link rel="stylesheet" href="{{asset(asset_path('frontend/default/css/page_css/checkout.css'))}}" />
+    <link rel="stylesheet" href="{{asset_path('frontend/default/css/page_css/checkout.css')}}" />
 @endsection
 @section('breadcrumb')
     {{ __('defaultTheme.select_payment') }}
@@ -298,9 +298,9 @@
                                         <div class="thumb single_thumb">
                                             <img src="
                                                 @if($cart->product->product->product->product_type == 1)
-                                                {{asset(asset_path($cart->product->product->product->thumbnail_image_source))}}
+                                                {{asset_path($cart->product->product->product->thumbnail_image_source)}}
                                                 @else
-                                                {{asset(asset_path(@$cart->product->sku->variant_image?@$cart->product->sku->variant_image:@$cart->product->product->product->thumbnail_image_source))}}
+                                                {{asset_path(@$cart->product->sku->variant_image?@$cart->product->sku->variant_image:@$cart->product->product->product->thumbnail_image_source)}}
                                                 @endif
                                             " alt="">
                                         </div>
@@ -427,7 +427,7 @@
                                 <div class="singleVendor_product_lists">
                                     <div class="singleVendor_product_list d-flex align-items-center">
                                         <div class="thumb single_thumb">
-                                            <img src="{{asset(asset_path(@$cart->giftCard->thumbnail_image))}}" alt="">
+                                            <img src="{{asset_path(@$cart->giftCard->thumbnail_image)}}" alt="">
                                         </div>
                                         <div class="product_list_content">
                                             <h4><a href="{{route('frontend.gift-card.show',$cart->giftCard->sku)}}">{{ \Illuminate\Support\Str::limit(@$cart->giftCard->name, 28, $end='...') }}</a></h4>

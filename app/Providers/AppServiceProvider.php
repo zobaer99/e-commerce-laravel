@@ -22,6 +22,119 @@ class AppServiceProvider extends ServiceProvider
     {
         $this->app->register(TranslationServiceProvider::class);
 
+        // Register langs service for languages
+        $this->app->singleton('langs', function ($app) {
+            try {
+                return \Modules\Language\Entities\Language::where('status', 1)->get();
+            } catch (\Exception $e) {
+                return collect(); // Return empty collection if table doesn't exist
+            }
+        });
+
+        // Register currencies service for currencies
+        $this->app->singleton('currencies', function ($app) {
+            try {
+                return \Modules\GeneralSetting\Entities\Currency::where('status', 1)->get();
+            } catch (\Exception $e) {
+                return collect(); // Return empty collection if table doesn't exist
+            }
+        });
+
+        // Register general_setting service
+        $this->app->singleton('general_setting', function ($app) {
+            try {
+                return \Modules\GeneralSetting\Entities\GeneralSetting::first();
+            } catch (\Exception $e) {
+                // Return a default object with required properties
+                return (object) [
+                    'language_code' => 'en',
+                    'currency_code' => 'USD',
+                    'country_name' => 'United States'
+                ];
+            }
+        });
+
+        // Register user_currency service
+        $this->app->singleton('user_currency', function ($app) {
+            try {
+                return \Modules\GeneralSetting\Entities\Currency::where('code', 'USD')->first();
+            } catch (\Exception $e) {
+                // Return a default currency object
+                return (object) [
+                    'id' => 1,
+                    'name' => 'US Dollar',
+                    'code' => 'USD',
+                    'symbol' => '$',
+                    'exchange_rate' => 1.00,
+                    'symbol_position' => 'before',
+                    'thousands_separator' => ',',
+                    'decimal_separator' => '.',
+                    'status' => 1
+                ];
+            }
+        });
+
+        // Register theme service
+        $this->app->singleton('theme', function ($app) {
+            try {
+                return \Modules\Appearance\Entities\Theme::where('status', 1)->first();
+            } catch (\Exception $e) {
+                // Return a default theme object
+                return (object) [
+                    'id' => 1,
+                    'name' => 'Default',
+                    'folder_path' => 'default',
+                    'status' => 1
+                ];
+            }
+        });
+
+        // Register current_lang service
+        $this->app->singleton('current_lang', function ($app) {
+            try {
+                return \Modules\Language\Entities\Language::where('code', 'en')->first();
+            } catch (\Exception $e) {
+                // Return a default language object
+                return (object) [
+                    'id' => 1,
+                    'name' => 'English',
+                    'native' => 'English',
+                    'code' => 'en',
+                    'rtl' => 0,
+                    'status' => 1
+                ];
+            }
+        });
+
+        // Register business_settings service
+        $this->app->singleton('business_settings', function ($app) {
+            try {
+                return \Modules\GeneralSetting\Entities\BusinessSetting::all();
+            } catch (\Exception $e) {
+                // Return an empty collection if database is not available
+                return collect([]);
+            }
+        });
+
+        // Register dashboard_setup service
+        $this->app->singleton('dashboard_setup', function ($app) {
+            try {
+                return \Modules\Setup\Entities\DashboardSetup::all();
+            } catch (\Exception $e) {
+                // Return an empty collection if database is not available
+                return collect([]);
+            }
+        });
+
+        // Register permission_list service
+        $this->app->singleton('permission_list', function ($app) {
+            try {
+                return \Modules\RolePermission\Entities\Role::with('permissions')->get();
+            } catch (\Exception $e) {
+                // Return an empty collection if database is not available
+                return collect([]);
+            }
+        });
     }
 
     /**
@@ -33,7 +146,7 @@ class AppServiceProvider extends ServiceProvider
     {
         if (!Collection::hasMacro('paginate')) {
 
-            Collection::macro('paginate', 
+            Collection::macro('paginate',
                 function ($perPage = 15, $page = null, $options = []) {
                 $page = $page ?: (Paginator::resolveCurrentPage() ?: 1);
                 return (new LengthAwarePaginator(
@@ -42,7 +155,7 @@ class AppServiceProvider extends ServiceProvider
             });
         }
 
-        if (config('app.force_https')) {
+        if (!app()->runningInConsole() && config('app.force_https')) {
             URL::forceScheme('https');
         }
 

@@ -89,7 +89,7 @@
                             <div class="single_mega_menu_product">
                               <div class="media align-items-center">
                                 <div class="media_img">
-                                  <img src="{{asset(asset_path(@$item->category->categoryImage->image?@$item->category->categoryImage->image:'frontend//default/img/default_category.png'))}}"class="align-self-center"alt="{{@$item->category->name}}"/>
+                                  <img src="{{asset_path(@$item->category->categoryImage->image?@$item->category->categoryImage->image:'frontend//default/img/default_category.png')}}"class="align-self-center"alt="{{@$item->category->name}}"/>
                                 </div>
                                 <div class="media-body">
                                   <p>{{$item->title}}</p>
@@ -113,7 +113,7 @@
                       @foreach(@$menu->menu->bottomPanelData as $key => $item)
                       @if($item->brand->status == 1)
                         <a target="{{$item->is_newtab == 1?'_blank':''}}" href="{{route('frontend.category-product',['slug' => @$item->brand->slug, 'item' =>'brand'])}}" class="single_product_logo">
-                          <img src="{{ asset(asset_path(@$item->brand->logo ? @$item->brand->logo:'frontend/default/img/brand_image.png')) }}" alt="{{@$item->brand->name}}" />
+                          <img src="{{ asset_path(@$item->brand->logo ? @$item->brand->logo:'frontend/default/img/brand_image.png') }}" alt="{{@$item->brand->name}}" />
                         </a>
                         @if($key >=7)
                           @break

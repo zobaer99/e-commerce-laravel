@@ -1,6 +1,6 @@
 @extends('backEnd.master')
 @section('styles')
-<link rel="stylesheet" href="{{asset(asset_path('backend/css/backend_page_css/profile.css'))}}" />
+<link rel="stylesheet" href="{{asset_path('backend/css/backend_page_css/profile.css')}}" />
 @endsection
 @section('mainContent')
 <!--  dashboard part css here -->
@@ -307,7 +307,7 @@
                             $('#email').val(response.email);
                             $('#phone').val(response.phone);
                             $('#description').text(response.description);
-                            var image_path='{{asset(asset_path(''))}}'+response.avatar;
+                            var image_path='{{asset_path('')}}'+response.avatar;
                             $('.customer_img img').attr('src',image_path);
                             $('#avatar_file').val('');
                             toastr.success("{{__('common.updated_successfully')}}","{{__('common.success')}}");

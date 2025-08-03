@@ -1,6 +1,6 @@
 @extends('backEnd.master')
 @section('styles')
-<link rel="stylesheet" href="{{asset(asset_path('backend/css/backend_page_css/referral.css'))}}" />
+<link rel="stylesheet" href="{{asset_path('backend/css/backend_page_css/referral.css')}}" />
 @endsection
 
 @section('mainContent')

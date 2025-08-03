@@ -191,7 +191,28 @@ if (!function_exists('menuManagerCheck')) {
 
 if (!function_exists('asset_path')) {
     function asset_path($path = null){
-        return 'public/'.$path;
+        if (!$path) {
+            return asset('');
+        }
+
+        // Check if we're running with artisan serve (has port in URL)
+        $isArtisanServe = false;
+        if (request() && request()->getHttpHost()) {
+            $host = request()->getHttpHost();
+            $isArtisanServe = str_contains($host, ':8001') || str_contains($host, ':8000');
+        }
+
+        if ($isArtisanServe) {
+            // For artisan serve, remove 'public/' prefix if present
+            $cleanPath = str_starts_with($path, 'public/') ? substr($path, 7) : $path;
+            return asset($cleanPath);
+        } else {
+            // For Apache/XAMPP, ensure 'public/' prefix exists
+            if (!str_starts_with($path, 'public/') && !str_starts_with($path, 'http')) {
+                $path = 'public/' . ltrim($path, '/');
+            }
+            return asset($path);
+        }
     }
 }
 
@@ -329,7 +350,7 @@ if (!function_exists('getParentSeller')) {
                 }else{
                     $seller = auth()->user();
                 }
-            } 
+            }
         }
         return $seller;
     }
@@ -427,6 +448,31 @@ if (!function_exists('pickupLocationData')) {
             }else{
                 return false;
             }
+
+        } catch (Exception $exception) {
+            return false;
+        }
+    }
+}
+
+if (!function_exists('isModuleActive')) {
+    /**
+     * Check if a module is active
+     * @param string $moduleName
+     * @return bool
+     */
+    function isModuleActive($moduleName)
+    {
+        try {
+            $modulesPath = base_path('modules_statuses.json');
+            if (file_exists($modulesPath)) {
+                $modules = json_decode(file_get_contents($modulesPath), true);
+                return isset($modules[$moduleName]) && $modules[$moduleName] === true;
+            }
+
+            // Fallback: check if module directory exists
+            $moduleDirectory = base_path("Modules/{$moduleName}");
+            return is_dir($moduleDirectory);
 
         } catch (Exception $exception) {
             return false;

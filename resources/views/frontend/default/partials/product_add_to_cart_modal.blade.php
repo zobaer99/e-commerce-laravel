@@ -14,7 +14,7 @@
                                 <div class="tab-pane fade {{$product->product->gallary_images->first()->id == $image->id?'show active':''}}"
                                     id="thumb_{{$image->id}}" role="tabpanel">
                                     <div class="product_img_div_for_modal">
-                                    <img src="{{asset(asset_path($image->images_source))}}" alt="#"
+                                    <img src="{{asset_path($image->images_source)}}" alt="#"
                                         class="var_img_show" />
                                     </div>
                                     
@@ -24,7 +24,7 @@
                                 <div class="tab-pane fade show active"
                                     id="thumb_{{$product->id}}" role="tabpanel">
                                     <div class="product_img_div_for_modal">
-                                    <img @if ($product->thum_img != null) src="{{asset(asset_path($product->thum_img))}}" @else src="{{asset(asset_path($product->product->thumbnail_image_source))}}" @endif alt="#"
+                                    <img @if ($product->thum_img != null) src="{{asset_path($product->thum_img)}}" @else src="{{asset_path($product->product->thumbnail_image_source)}}" @endif alt="#"
                                         class="var_img_show" />
                                     </div>
                                     
@@ -266,7 +266,7 @@
                                                         @foreach($product->skus as $sku)
                                                         @if ($sku->sku->variant_image)
                                                         <div class="variant_img_div">
-                                                        <img src="{{asset(asset_path($sku->sku->variant_image))}}"
+                                                        <img src="{{asset_path($sku->sku->variant_image)}}"
                                                             alt="#" class="img-fluid p-1 var_img_source"
                                                             title="{{ $sku->sku->sku }}" />
                                                         </div>

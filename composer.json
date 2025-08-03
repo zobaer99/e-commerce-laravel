@@ -44,7 +44,6 @@
         "softon/indipay": "^1.2",
         "spatie/db-dumper": "^2.21",
         "spatie/laravel-analytics": "^3.11",
-        "spondonit/amazcart-service": "^1.1",
         "stevebauman/location": "^6.1",
         "stripe/stripe-php": "^7.69",
         "twilio/sdk": "^6.15",
@@ -58,7 +57,8 @@
         "preferred-install": "dist",
         "sort-packages": true,
         "allow-plugins": {
-            "composer/package-versions-deprecated": false
+            "composer/package-versions-deprecated": false,
+            "php-http/discovery": true
         }
     },
     "extra": {

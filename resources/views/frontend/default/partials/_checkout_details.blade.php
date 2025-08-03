@@ -74,9 +74,9 @@
                                                 <div class="thumb">
                                                     <img src="
                                                     @if(@$item->product->product->product->product_type == 1)
-                                                        {{asset(asset_path(@$item->product->product->product->thumbnail_image_source))}}
+                                                        {{asset_path(@$item->product->product->product->thumbnail_image_source)}}
                                                     @else
-                                                        {{asset(asset_path(@$item->product->sku->variant_image?@$item->product->sku->variant_image:@$item->product->product->product->thumbnail_image_source))}}
+                                                        {{asset_path(@$item->product->sku->variant_image?@$item->product->sku->variant_image:@$item->product->product->product->thumbnail_image_source)}}
                                                     @endif
                                                     " alt="">
                                                 </div>
@@ -146,7 +146,7 @@
                                         <div class="single_checkout_shiped_product d-flex align-items-center">
                                             <div class="product_information d-flex align-items-center flex-fill">
                                                 <div class="thumb">
-                                                    <img src="{{asset(asset_path($item->giftCard->thumbnail_image))}}" alt="">
+                                                    <img src="{{asset_path($item->giftCard->thumbnail_image)}}" alt="">
                                                 </div>
                                                 <div class="product_content">
                                                     <p>{{ \Illuminate\Support\Str::limit(@$item->giftCard->name, 28, $end='...') }}</p>
@@ -206,7 +206,7 @@
                         @if(auth()->check())
                         <div class="Contact_sVendor_box d-flex align-items-center mb_30">
                             <div class="thumb">
-                                <img class="img-fluid" src="{{asset(asset_path(auth()->user()->avatar?auth()->user()->avatar:'frontend/default/img/avatar.jpg'))}}" alt="">
+                                <img class="img-fluid" src="{{asset_path(auth()->user()->avatar?auth()->user()->avatar:'frontend/default/img/avatar.jpg')}}" alt="">
                             </div>
                             <div class="Contact_sVendor_info">
                                 <h5>{{auth()->user()->first_name}} {{auth()->user()->last_name}} <span>({{auth()->user()->email}})</span> </h5>
@@ -470,9 +470,9 @@
                               <div class="thumb single_thumb">
                                   <img src="
                                     @if($cart->product->product->product->product_type == 1)
-                                      {{asset(asset_path($cart->product->product->product->thumbnail_image_source))}}
+                                      {{asset_path($cart->product->product->product->thumbnail_image_source)}}
                                     @else
-                                      {{asset(asset_path(@$cart->product->sku->variant_image?@$cart->product->sku->variant_image:@$cart->product->product->product->thumbnail_image_source))}}
+                                      {{asset_path(@$cart->product->sku->variant_image?@$cart->product->sku->variant_image:@$cart->product->product->product->thumbnail_image_source)}}
                                     @endif
                                   " alt="">
                               </div>
@@ -509,7 +509,7 @@
                       <div class="singleVendor_product_lists">
                         <div class="singleVendor_product_list d-flex align-items-center">
                             <div class="thumb single_thumb">
-                                <img src="{{asset(asset_path(@$cart->giftCard->thumbnail_image))}}" alt="">
+                                <img src="{{asset_path(@$cart->giftCard->thumbnail_image)}}" alt="">
                             </div>
                             <div class="product_list_content">
                                 <h4><a href="{{route('frontend.gift-card.show',$cart->giftCard->sku)}}">{{ \Illuminate\Support\Str::limit(@$cart->giftCard->name, 28, $end='...') }}</a></h4>

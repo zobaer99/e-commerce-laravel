@@ -10,10 +10,10 @@
 @endsection
 
 @section('styles')
-<link rel="stylesheet" href="{{asset(asset_path('frontend/default/css/page_css/flash_deal.css'))}}" />
+<link rel="stylesheet" href="{{asset_path('frontend/default/css/page_css/flash_deal.css')}}" />
 <style>
     .bradcam_bg_1 {
-        background-image: url({{asset(asset_path($Flash_Deal->banner_image))}});
+        background-image: url({{asset_path($Flash_Deal->banner_image)}});
     }
 </style>
 
@@ -84,7 +84,7 @@
 @include(theme('partials.add_to_cart_script'))
 @include(theme('partials.add_to_compare_script'))
 @push('scripts')
-<script src="{{asset(asset_path('frontend/default/vendors/countdown/countdown.min.js'))}}"></script>
+<script src="{{asset_path('frontend/default/vendors/countdown/countdown.min.js')}}"></script>
 <script>
     (function($){
         "use strict";

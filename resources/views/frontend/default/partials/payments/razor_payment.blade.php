@@ -7,7 +7,7 @@
     @csrf
     <script src="https://checkout.razorpay.com/v1/checkout.js" data-key="{{ env('RAZOR_KEY') }}"
         data-amount="{{ $total_amount * 100 }}" data-name="{{str_replace('_', ' ',config('app.name') ) }}"
-        data-description="Order Total" data-image="{{asset(asset_path(app('general_setting')->favicon))}}"
+        data-description="Order Total" data-image="{{asset_path(app('general_setting')->favicon)}}"
         data-prefill.name="{{$address->name}}"
         data-prefill.email="{{$address->email}}"
         data-theme.color="#ff7529">

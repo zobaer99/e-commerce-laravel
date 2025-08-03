@@ -9,7 +9,7 @@
 @endsection
 
 @section('styles')
-    {{-- <link rel="stylesheet" href="{{asset(asset_path('frontend/default/css/page_css/cart.css'))}}" /> --}}
+    {{-- <link rel="stylesheet" href="{{asset_path('frontend/default/css/page_css/cart.css')}}" /> --}}
     <link rel="stylesheet" href="{{asset('public/frontend/template/assets/css/cart.css')}}"/>
 @endsection
 

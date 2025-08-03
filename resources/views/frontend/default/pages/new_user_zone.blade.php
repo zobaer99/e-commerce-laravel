@@ -15,7 +15,7 @@
 
 
         .bradcam_bg_3 {
-            background-image: url({{asset(asset_path($new_user_zone->banner_image))}});
+            background-image: url({{asset_path($new_user_zone->banner_image)}});
         }
 
         .breadcrumb_area {

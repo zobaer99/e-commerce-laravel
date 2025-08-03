@@ -402,7 +402,7 @@
                                 <div class="single_product_div">
                                     <div class="row">
                                         <div class="col-md-2 single_img_div">
-                                            <img src="{{asset(asset_path(@$seller_product_sku->thumbnail_image))}}" alt="#" />
+                                            <img src="{{asset_path(@$seller_product_sku->thumbnail_image)}}" alt="#" />
                                         </div>
                                         <div class="col-md-4 single_product_name_div">
                                             <p class="name_p"><strong>{{$seller_product_sku->name}}</strong></p>
@@ -455,9 +455,9 @@
                                             <div class="col-md-2 single_img_div">
                                                 <img src="
                                                             @if(@$seller_product_sku->product->product->product_type == 1)
-                                                                {{asset(asset_path(@$seller_product_sku->product->product->thumbnail_image_source))}}
+                                                                {{asset_path(@$seller_product_sku->product->product->thumbnail_image_source)}}
                                                             @else
-                                                                {{asset(asset_path(@$seller_product_sku->sku->variant_image?@$seller_product_sku->sku->variant_image:@$seller_product_sku->product->product->thumbnail_image_source))}}
+                                                                {{asset_path(@$seller_product_sku->sku->variant_image?@$seller_product_sku->sku->variant_image:@$seller_product_sku->product->product->thumbnail_image_source)}}
                                                             @endif
                                                             " alt="#" />
                                             </div>

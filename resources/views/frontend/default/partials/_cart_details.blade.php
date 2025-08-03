@@ -53,9 +53,9 @@ foreach ($cartData as $key => $items) {
                                     <div class="thumb">
                                         <img src="
                                             @if(@$cart->product->product->product->product_type == 1)
-                                            {{asset(asset_path(@$cart->product->product->product->thumbnail_image_source))}}
+                                            {{asset_path(@$cart->product->product->product->thumbnail_image_source)}}
                                             @else
-                                            {{asset(asset_path(@$cart->product->sku->variant_image?@$cart->product->sku->variant_image:@$cart->product->product->product->thumbnail_image_source))}}
+                                            {{asset_path(@$cart->product->sku->variant_image?@$cart->product->sku->variant_image:@$cart->product->product->product->thumbnail_image_source)}}
                                             @endif
                                         " alt="">
                                     </div>
@@ -135,7 +135,7 @@ foreach ($cartData as $key => $items) {
                                 
                                 <div class="product_information d-flex align-items-center flex-fill">
                                     <div class="thumb">
-                                        <img src="{{asset(asset_path(@$cart->giftCard->thumbnail_image))}}" alt="">
+                                        <img src="{{asset_path(@$cart->giftCard->thumbnail_image)}}" alt="">
                                     </div>
                                     <div class="product_content">
                                         <p><a href="{{route('frontend.gift-card.show',$cart->giftCard->sku)}}">{{ \Illuminate\Support\Str::limit(@$cart->giftCard->name, 30, $end='...') }}</a></p>
@@ -215,9 +215,9 @@ foreach ($cartData as $key => $items) {
                                         <div class="thumb">
                                             <img src="
                                                 @if(@$cart->product->product->product->product_type == 1)
-                                                {{asset(asset_path(@$cart->product->product->product->thumbnail_image_source))}}
+                                                {{asset_path(@$cart->product->product->product->thumbnail_image_source)}}
                                                 @else
-                                                {{asset(asset_path(@$cart->product->sku->variant_image?@$cart->product->sku->variant_image:@$cart->product->product->product->thumbnail_image_source))}}
+                                                {{asset_path(@$cart->product->sku->variant_image?@$cart->product->sku->variant_image:@$cart->product->product->product->thumbnail_image_source)}}
                                                 @endif
                                             " alt="">
                                         </div>
@@ -296,7 +296,7 @@ foreach ($cartData as $key => $items) {
                                     
                                     <div class="product_information d-flex align-items-center flex-fill">
                                         <div class="thumb">
-                                            <img src="{{asset(asset_path(@$cart->giftCard->thumbnail_image))}}" alt="">
+                                            <img src="{{asset_path(@$cart->giftCard->thumbnail_image)}}" alt="">
                                         </div>
                                         <div class="product_content">
                                             <p><a href="{{route('frontend.gift-card.show',$cart->giftCard->sku)}}">{{ \Illuminate\Support\Str::limit(@$cart->giftCard->name, 22, $end='...') }}</a></p>

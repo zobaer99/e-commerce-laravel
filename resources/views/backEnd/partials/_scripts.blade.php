@@ -1,4 +1,4 @@
-<script src="{{asset(asset_path('backend/js/loadah.min.js'))}}"></script>
+<script src="{{asset_path('backend/js/loadah.min.js')}}"></script>
 <script>
 
     window._locale = '{{ app()->getLocale() }}';
@@ -91,87 +91,87 @@
         }  
     }
 </script>
-<script src="{{asset(asset_path('backend/vendors/js/jquery-ui.min.js'))}}"></script>
-<script src="{{asset(asset_path('backend/vendors/js/jquery.data-tables.js'))}}"></script>
-<script src="{{asset(asset_path('backend/vendors/js/dataTables.buttons.min.js'))}}"></script>
-<script src="{{asset(asset_path('backend/vendors/js/buttons.flash.min.js'))}}"></script>
-<script src="{{asset(asset_path('backend/vendors/js/jszip.min.js'))}}"></script>
-<script src="{{asset(asset_path('backend/vendors/js/pdfmake.min.js'))}}"></script>
-<script src="{{asset(asset_path('backend/vendors/js/vfs_fonts.js'))}}"></script>
-<script src="{{asset(asset_path('backend/vendors/js/buttons.html5.min.js'))}}"></script>
-<script src="{{asset(asset_path('backend/vendors/js/buttons.print.min.js'))}}"></script>
-<script src="{{asset(asset_path('backend/vendors/js/dataTables.responsive.min.js'))}}"></script>
-<script src="{{asset(asset_path('backend/vendors/js/buttons.colVis.min.js'))}}"></script>
-<script src="{{asset(asset_path('backend/vendors/js/popper.js'))}}"></script>
+<script src="{{asset_path('backend/vendors/js/jquery-ui.min.js')}}"></script>
+<script src="{{asset_path('backend/vendors/js/jquery.data-tables.js')}}"></script>
+<script src="{{asset_path('backend/vendors/js/dataTables.buttons.min.js')}}"></script>
+<script src="{{asset_path('backend/vendors/js/buttons.flash.min.js')}}"></script>
+<script src="{{asset_path('backend/vendors/js/jszip.min.js')}}"></script>
+<script src="{{asset_path('backend/vendors/js/pdfmake.min.js')}}"></script>
+<script src="{{asset_path('backend/vendors/js/vfs_fonts.js')}}"></script>
+<script src="{{asset_path('backend/vendors/js/buttons.html5.min.js')}}"></script>
+<script src="{{asset_path('backend/vendors/js/buttons.print.min.js')}}"></script>
+<script src="{{asset_path('backend/vendors/js/dataTables.responsive.min.js')}}"></script>
+<script src="{{asset_path('backend/vendors/js/buttons.colVis.min.js')}}"></script>
+<script src="{{asset_path('backend/vendors/js/popper.js')}}"></script>
 
 
 @if(isRtl())
-<script src="{{asset(asset_path('backend/js/bootstrap.rtl.min.js')) }}"></script>
+<script src="{{asset_path('backend/js/bootstrap.rtl.min.js') }}"></script>
 @else
-<script src="{{asset(asset_path('backend/js/bootstrap.min.js')) }}"></script>
+<script src="{{asset_path('backend/js/bootstrap.min.js') }}"></script>
 @endif
 
-<script src="{{asset(asset_path('backend/vendors/js/nice-select.min.js'))}}"></script>
-<script src="{{asset(asset_path('backend/vendors/js/jquery.magnific-popup.min.js'))}}"></script>
-<script src="{{asset(asset_path('backend/vendors/js/fastselect.standalone.min.js'))}}"></script>
-<script src="{{asset(asset_path('backend/vendors/js/raphael-min.js'))}}"></script>
-<script src="{{asset(asset_path('backend/vendors/js/morris.min.js'))}}"></script>
-<script src="{{asset(asset_path('backend/vendors/js/ckeditor.js'))}}"></script>
+<script src="{{asset_path('backend/vendors/js/nice-select.min.js')}}"></script>
+<script src="{{asset_path('backend/vendors/js/jquery.magnific-popup.min.js')}}"></script>
+<script src="{{asset_path('backend/vendors/js/fastselect.standalone.min.js')}}"></script>
+<script src="{{asset_path('backend/vendors/js/raphael-min.js')}}"></script>
+<script src="{{asset_path('backend/vendors/js/morris.min.js')}}"></script>
+<script src="{{asset_path('backend/vendors/js/ckeditor.js')}}"></script>
 
-<script type="text/javascript" src="{{asset(asset_path('backend/vendors/js/toastr.min.js'))}}"></script>
+<script type="text/javascript" src="{{asset_path('backend/vendors/js/toastr.min.js')}}"></script>
 
-<script type="text/javascript" src="{{asset(asset_path('backend/vendors/js/moment.min.js'))}}"></script>
+<script type="text/javascript" src="{{asset_path('backend/vendors/js/moment.min.js')}}"></script>
 
-<script src="{{asset(asset_path('backend/vendors/js/bootstrap_datetimepicker.min.js'))}}"></script>
-<script src="{{asset(asset_path('backend/vendors/js/bootstrap-datepicker.min.js'))}}"></script>
+<script src="{{asset_path('backend/vendors/js/bootstrap_datetimepicker.min.js')}}"></script>
+<script src="{{asset_path('backend/vendors/js/bootstrap-datepicker.min.js')}}"></script>
 
-<script src="{{asset(asset_path('backend/vendors/js/daterangepicker.min.js'))}}"></script>
-<script src="{{asset(asset_path('backend/vendors/tagsinput/tagsinput.js'))}}"></script>
+<script src="{{asset_path('backend/vendors/js/daterangepicker.min.js')}}"></script>
+<script src="{{asset_path('backend/vendors/tagsinput/tagsinput.js')}}"></script>
 <!-- summernote  -->
-<script src="{{asset(asset_path('backend/vendors/text_editor/summernote-bs4.js'))}}"></script>
+<script src="{{asset_path('backend/vendors/text_editor/summernote-bs4.js')}}"></script>
 
 <!-- nestable  -->
-<script src="{{asset(asset_path('backend/vendors/nestable/jquery.nestable.js'))}}"></script>
+<script src="{{asset_path('backend/vendors/nestable/jquery.nestable.js')}}"></script>
 
-<script src="{{asset(asset_path('backend/vendors/chartlist/Chart.min.js'))}}"></script>
-<script src="{{asset(asset_path('backend/js/active_chart.js'))}}"></script>
+<script src="{{asset_path('backend/vendors/chartlist/Chart.min.js')}}"></script>
+<script src="{{asset_path('backend/js/active_chart.js')}}"></script>
 
 <!-- metisMenu js  -->
-<script src="{{asset(asset_path('backend/js/metisMenu.js'))}}"></script>
+<script src="{{asset_path('backend/js/metisMenu.js')}}"></script>
 
 <!-- CALENDER JS  -->
-<script src="{{asset(asset_path('backend/vendors/calender_js/core/main.js'))}}"></script>
-<script src="{{asset(asset_path('backend/vendors/calender_js/daygrid/main.js'))}}"></script>
-<script src="{{asset(asset_path('backend/vendors/calender_js/timegrid/main.js'))}}"></script>
-<script src="{{asset(asset_path('backend/vendors/calender_js/interaction/main.js'))}}"></script>
-<script src="{{asset(asset_path('backend/vendors/calender_js/list/main.js'))}}"></script>
-<script src="{{asset(asset_path('backend/vendors/calender_js/activation.js'))}}"></script>
+<script src="{{asset_path('backend/vendors/calender_js/core/main.js')}}"></script>
+<script src="{{asset_path('backend/vendors/calender_js/daygrid/main.js')}}"></script>
+<script src="{{asset_path('backend/vendors/calender_js/timegrid/main.js')}}"></script>
+<script src="{{asset_path('backend/vendors/calender_js/interaction/main.js')}}"></script>
+<script src="{{asset_path('backend/vendors/calender_js/list/main.js')}}"></script>
+<script src="{{asset_path('backend/vendors/calender_js/activation.js')}}"></script>
 <!-- progressbar  -->
-<script src="{{asset(asset_path('backend/vendors/progressbar/circle-progress.min.js'))}}"></script>
+<script src="{{asset_path('backend/vendors/progressbar/circle-progress.min.js')}}"></script>
 <!-- color picker  -->
-<script src="{{asset(asset_path('backend/vendors/color_picker/colorpicker.min.js'))}}"></script>
-<script src="{{asset(asset_path('backend/vendors/color_picker/activation_colorpicker.js'))}}"></script>
+<script src="{{asset_path('backend/vendors/color_picker/colorpicker.min.js')}}"></script>
+<script src="{{asset_path('backend/vendors/color_picker/activation_colorpicker.js')}}"></script>
 
 
-<script type="text/javascript" src="{{asset(asset_path('backend/js/jquery.validate.min.js'))}}"></script>
-<script src="{{asset(asset_path('backend/vendors/select2/js/select2.min.js'))}}"></script>
+<script type="text/javascript" src="{{asset_path('backend/js/jquery.validate.min.js')}}"></script>
+<script src="{{asset_path('backend/vendors/select2/js/select2.min.js')}}"></script>
 
-<script src="{{asset(asset_path('backend/js/main.js'))}}"></script>
+<script src="{{asset_path('backend/js/main.js')}}"></script>
 
-<script src="{{asset(asset_path('backend/vendors/spectrum-2.0.5/dist/spectrum.min.js'))}}"></script>
+<script src="{{asset_path('backend/vendors/spectrum-2.0.5/dist/spectrum.min.js')}}"></script>
 
-<script src="{{asset(asset_path('backend/js/developer.js'))}}"></script>
+<script src="{{asset_path('backend/js/developer.js')}}"></script>
 
 <!-- laraberg -->
 
-<script src="{{ asset(asset_path('backend/vendors/laraberg/js/react.production.min.js')) }}"></script>
-<script src="{{ asset(asset_path('backend/vendors/laraberg/js/react-dom.production.min.js')) }}"></script>
-<script src="{{ asset(asset_path('backend/vendors/laraberg/js/laraberg.js')) }}"></script>
+<script src="{{ asset_path('backend/vendors/laraberg/js/react.production.min.js') }}"></script>
+<script src="{{ asset_path('backend/vendors/laraberg/js/react-dom.production.min.js') }}"></script>
+<script src="{{ asset_path('backend/vendors/laraberg/js/laraberg.js') }}"></script>
 
-<script src="{{asset(asset_path('backend/js/parsley.min.js'))}}"></script>
+<script src="{{asset_path('backend/js/parsley.min.js')}}"></script>
 
-<script src="{{asset(asset_path('backend/js/new_search.js'))}}"></script>
-<script src="{{asset(asset_path('backend/js/sweetalert.js'))}}"></script>
+<script src="{{asset_path('backend/js/new_search.js')}}"></script>
+<script src="{{asset_path('backend/js/sweetalert.js')}}"></script>
 
 <!-- Load Uppy JS bundle. -->
 <script src="https://releases.transloadit.com/uppy/v2.7.0/uppy.min.js" type="module"></script>

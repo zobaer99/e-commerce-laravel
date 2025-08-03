@@ -2,7 +2,7 @@
 
 
 @section('styles')
-<link rel="stylesheet" href="{{asset(asset_path('frontend/default/css/page_css/profile.css'))}}" />
+<link rel="stylesheet" href="{{asset_path('frontend/default/css/page_css/profile.css')}}" />
 
 @endsection
 
@@ -271,7 +271,7 @@
                             $('#phone').val(response.phone);
                             $('#description').text(response.description);
                             if(avatar){
-                                var image_path="{{asset(asset_path(''))}}" + "/"+response.avatar;
+                                var image_path="{{asset_path('')}}" + "/"+response.avatar;
                                 $('.customer_img img').attr('src',image_path);
                             }
                             $('#file').val('');

@@ -7,9 +7,9 @@
 {{ __('ticket.ticket') }}
 @endsection
 @section('styles')
-<link rel="stylesheet" href="{{ asset(asset_path('backend/vendors/text_editor/summernote-bs4.css')) }}" />
+<link rel="stylesheet" href="{{ asset_path('backend/vendors/text_editor/summernote-bs4.css') }}" />
 
-<link rel="stylesheet" href="{{asset(asset_path('frontend/default/css/page_css/ticket/create.css'))}}" />
+<link rel="stylesheet" href="{{asset_path('frontend/default/css/page_css/ticket/create.css')}}" />
 
 @endsection
 @section('content')
@@ -162,7 +162,7 @@
 @endsection
 
 @push('scripts')
-<script src="{{asset(asset_path('backend/vendors/text_editor/summernote-bs4.js'))}}"></script>
+<script src="{{asset_path('backend/vendors/text_editor/summernote-bs4.js')}}"></script>
 <script>
     (function($){
             "use strict";
